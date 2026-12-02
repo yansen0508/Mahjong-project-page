@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Mahjong jointly generates long-form speech and 3D hand-and-body gestures from text.">
+  <meta name="keywords" content="Mahjong, speech synthesis, gesture generation, diffusion forcing, long-form generation">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahjong: Long-Form Joint Speech and Gesture Synthesis from Text</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css"
+        integrity="sha384-XKsuVXeTt8DAr1hJlawfDT6FwMaO+BVVw8qGhFvL/dpcOv6Q8j9fze3H+QxI9Xkp" crossorigin="anonymous">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/mahjong.css">
+
+  <script src="./static/data/long_chains.js"></script>
+  <script src="./static/data/junction_samples.js"></script>
+  <script defer src="./static/js/long_chains_player.js"></script>
+  <script defer src="./static/js/junction_samples_view.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Long-Form Joint Speech and Gesture Synthesis from Text with Diffusion Forcing</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Sen Yan,</span>
+            <span class="author-block">Éva Székely,</span>
+            <span class="author-block">Jonas Beskow,</span>
+            <span class="author-block">Gustav Eje Henter</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Department of Speech, Music, and Hearing, KTH Royal Institute of Technology, Stockholm, Sweden</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Humans engaged in face-to-face conversation utilize both speech and gesture for
+            communication, motivating recent research into systems that jointly synthesize speech
+            audio and 3D hand-and-body gesture motion from input text. However, maintaining
+            coherent multimodal generation over extended durations remains challenging. In
+            response, we present <span class="mahjong">Mahjong</span>, a unified flow-matching
+            framework for jointly generating long-form speech and 3D gestures directly from text.
+            We develop a three-tier noise schedule inspired by Diffusion Forcing to enable stable
+            chunk-wise autoregressive continuation. <span class="mahjong">Mahjong</span> also
+            supports voice and gesture-style imitation. Extensive evaluations against nine
+            speech-driven gesture-generation (SDG) systems and two text-conditioned joint
+            speech-and-gesture-generation (TTSG) systems demonstrate high speech quality, strong
+            gesture-generation performance relative to TTSG systems, and competitive gesture
+            synthesis quality and cross-modal alignment compared with SDG systems. Further results
+            show effective voice and gesture-style imitation, stable per-segment generation
+            quality, and temporal continuity at segment boundaries in long-form synthesis.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="introduction-video">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="placeholder-box placeholder-video">
+          <p><b>Placeholder: introduction video</b></p>
+          <p>The introduction video will be embedded here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method</h2>
+        <figure class="method-figure">
+          <img src="./static/images/method_overview.png"
+               alt="Diagram of the Mahjong architecture and of chunk-wise autoregressive generation.">
+          <figcaption>
+            Overview of the <span class="mahjong">Mahjong</span> architecture (left) and chunk-wise
+            autoregressive generation (right). RoPE is applied to both attention mechanisms. For
+            clarity, the RoPE connection to joint self-attention is omitted from the diagram.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="long-form">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Long-form generation</h2>
+        <div class="content has-text-justified">
+          <p>
+            The videos below show the <span id="lc-count-chains"></span> chains of the Seamless
+            Interaction test set that have the most segments (<span id="lc-count-range"></span>
+            segments per chain, <span id="lc-count-segments"></span> segments in total). For each
+            chain, <span class="mahjong">Mahjong</span> is given one reference clip of the speaker
+            and the transcripts of the segments, and generates speech and gestures for all
+            segments in order. Each generated video first shows the reference clip and then the
+            generation. The ground-truth video of a chain shows the recorded speech and motion of
+            the same segments, rendered with the same avatar. Captions show the transcript of the
+            current segment.
+          </p>
+          <p>Border colors distinguish the source of each portion of a video:</p>
+          <ul class="lc-legend">
+            <li><span class="lc-swatch lc-swatch-reference"></span><b>Blue:</b> original paired
+              speech-and-gesture reference (about 5 s).</li>
+            <li><span class="lc-swatch lc-swatch-segment"></span><b>Green:</b> segment content. In
+              the generated videos, this is <span class="mahjong">Mahjong</span>-generated speech
+              and gesture; in the ground-truth videos, it is the recorded speech and gesture.</li>
+            <li><span class="lc-swatch lc-swatch-junction"></span><b>Yellow:</b>
+              <span class="mahjong">Mahjong</span>-generated six-frame junction (0.48 s) between
+              consecutive segments.</li>
+            <li><span class="lc-swatch lc-swatch-hold"></span><b>Gray</b> (ground-truth videos
+              only): a short still labeled "Next segment" that separates consecutive segments.</li>
+          </ul>
+        </div>
+
+        <div class="lc-groups" id="lc-groups"></div>
+
+        <div class="lc-mode buttons has-addons" id="lc-mode" role="group" aria-label="Video shown">
+          <button type="button" class="button is-small is-rounded is-dark" data-mode="generated">Generated by Mahjong</button>
+          <button type="button" class="button is-small is-rounded" data-mode="ground_truth">Ground truth</button>
+        </div>
+
+        <div class="columns lc-stage">
+          <div class="column is-7">
+            <div class="lc-player" id="lc-player">
+              <video id="lc-video" controls playsinline preload="metadata"
+                     controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
+              <div id="lc-youtube"></div>
+            </div>
+            <p class="lc-caption" id="lc-caption"></p>
+          </div>
+          <div class="column is-5">
+            <p class="lc-list-title">Jump to a segment</p>
+            <ol class="lc-list" id="lc-list"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="boundaries">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Segment boundaries</h2>
+        <div class="content has-text-justified">
+          <p>
+            Between two consecutive segments, <span class="mahjong">Mahjong</span> generates six
+            junction frames (0.48 s). We group segment boundaries of the test set by the last
+            phoneme of the preceding segment and the first phoneme of the following segment, each
+            classified as a bilabial stop (p, b), a nasal (m, n, ŋ) or any other phoneme. For each
+            of the nine classes we show three boundaries: those at the 25th, 50th and 75th
+            percentile of the mean speech energy of the six junction frames within the class.
+          </p>
+          <p>
+            Each example shows the frame-wise speech energy, the spectrogram, and the words and
+            phonemes around the boundary; the grey band marks the six junction frames. Word and
+            phoneme positions are the predicted durations used for generation, not alignments of
+            the generated audio. Select a class:
+          </p>
+        </div>
+
+        <div class="jx-matrix-wrap">
+          <table class="jx-matrix" id="jx-matrix"></table>
+        </div>
+
+        <h3 class="title is-5 jx-class-title" id="jx-class-title"></h3>
+        <div class="jx-cards" id="jx-cards"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            Reference clips, ground-truth videos and transcripts come from the
+            <a href="https://github.com/facebookresearch/seamless_interaction">Seamless Interaction
+            dataset</a>, which is released under the
+            <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons
+            Attribution-NonCommercial 4.0 International License</a>. The recorded motion is
+            rendered on a 3D avatar; all other speech and motion in the generated videos is
+            synthetic.
+          </p>
+          <p>
+            The source code of this website is borrowed from
+            <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> and is licensed under a
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+            Attribution-ShareAlike 4.0 International License</a>. That license covers the website
+            source code only, not the videos, audio and figures shown on this page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
