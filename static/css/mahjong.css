@@ -181,6 +181,20 @@
   border-style: dashed;
 }
 
+.intro-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.intro-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .method-figure img {
   display: block;
   width: 100%;
