@@ -2,6 +2,19 @@
   font-variant: small-caps;
 }
 
+.publication-links {
+  margin-top: 1.25rem;
+}
+
+.publication-links .icon svg {
+  display: block;
+}
+
+.soon-box {
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
 .content ul.lc-legend {
   list-style: none;
   margin-left: 0;
