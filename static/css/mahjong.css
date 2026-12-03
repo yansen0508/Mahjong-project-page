@@ -208,6 +208,33 @@
   height: 100%;
 }
 
+.mahjong-note {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.mahjong-tile {
+  display: inline-block;
+  font-size: 4.5rem;
+  line-height: 1;
+  text-decoration: none;
+  transform: rotate(-8deg);
+  transition: transform 0.25s ease;
+}
+
+.mahjong-tile:hover,
+.mahjong-tile:focus-visible {
+  transform: rotate(8deg) scale(1.15);
+}
+
+.mahjong-note p {
+  margin-top: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mahjong-tile { transition: none; }
+}
+
 .method-figure img {
   display: block;
   width: 100%;
