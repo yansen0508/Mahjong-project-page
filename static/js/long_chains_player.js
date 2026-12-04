@@ -175,7 +175,8 @@
     document.getElementById('lc-count-segments').textContent = n.reduce(function (a, b) { return a + b; }, 0);
     video.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     setInterval(mark, 250);
-    if (CHAINS.length) { select(CHAINS[0]); }
+    var first = CHAINS.filter(function (c) { return c.part === 'naturalistic' && c.number === 1; })[0] || CHAINS[0];
+    if (first) { select(first); }
   }
 
   window.LongChains = {
